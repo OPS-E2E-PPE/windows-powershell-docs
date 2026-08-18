@@ -24,7 +24,21 @@ Set-LapsADAuditing [-Credential <PSCredential>] -Identity <String[]> -AuditedPri
 ```
 
 ## DESCRIPTION
-{{ Fill in the Description }}
+
+The `Set-LapsADAuditing` cmdlet configures auditing for the Windows LAPS password-related Active
+Directory schema attributes on one or more Organizational Units (OUs). The cmdlet updates the
+auditing entries (SACL) in the security descriptor of each OU so that access to the LAPS password
+schema attributes by the principals specified in the **AuditedPrincipals** parameter is logged.
+
+Use the **AuditType** parameter to specify whether `Success` or `Failure` access attempts are
+audited. Specify both by passing the values as a comma-separated list. Use the **Identity**
+parameter to specify one or more OUs, either by name or by distinguished name. The cmdlet returns
+the distinguished name of each OU that was updated.
+
+You must have sufficient permissions to modify the auditing settings on the target OU, for example
+the ability to modify the OU's security descriptor. Use the **Credential** parameter to run the
+cmdlet as a different user. Auditing events are only written to the security event log when Active
+Directory object access auditing is enabled in the domain.
 
 ## EXAMPLES
 
